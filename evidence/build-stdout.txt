@@ -1,0 +1,117 @@
+  Exported /home/inason/datapond-scratch/run-20261220-fable/us-small/repos/census-pep-database/DICTIONARY.md
+{
+  "vintage": 2025,
+  "source_page": "https://www.census.gov/programs-surveys/popest.html",
+  "citation_page": "https://www.census.gov/about/policies/citation.html",
+  "retrieved": "2026-12-20",
+  "state_totals": {
+    "file": "NST-EST2025-ALLDATA.csv",
+    "encoding": "utf-8",
+    "rows": 66,
+    "columns": 97
+  },
+  "state_popchg": {
+    "file": "NST-EST2025-POPCHG2020-2025.csv",
+    "encoding": "utf-8",
+    "rows": 66,
+    "columns": 43,
+    "rank_x": 38
+  },
+  "county_totals": {
+    "file": "co-est2025-alldata.csv",
+    "encoding": "cp1252",
+    "rows": 3195,
+    "columns": 99
+  },
+  "national_agesex": {
+    "file": "nc-est2025-agesex-res.csv",
+    "encoding": "utf-8",
+    "rows": 306,
+    "columns": 9
+  },
+  "cbsa_totals": {
+    "file": "cbsa-est2025-alldata.csv",
+    "encoding": "cp1252",
+    "rows": 2806,
+    "columns": 60
+  },
+  "csa_totals": {
+    "file": "csa-est2025-alldata.csv",
+    "encoding": "cp1252",
+    "rows": 2058,
+    "columns": 61
+  },
+  "subcounty_totals": {
+    "file": "sub-est2025.csv",
+    "encoding": "cp1252",
+    "rows": 81353,
+    "columns": 17
+  },
+  "reconciliation": {
+    "state_totals_sumlev": {
+      "010": 1,
+      "020": 4,
+      "030": 9,
+      "040": 52
+    },
+    "us_popestimate2025": 341784857,
+    "sum_states_dc_popestimate2025": 341784857,
+    "popchg_shared_columns": 13,
+    "popchg_vs_totals_shared_cell_mismatches": 0,
+    "rank_x_rows": [
+      [
+        "010",
+        "00"
+      ],
+      [
+        "040",
+        "72"
+      ]
+    ],
+    "rank_x_cells": 38,
+    "county_totals_sumlev": {
+      "040": 51,
+      "050": 3144
+    },
+    "county_sum_mismatch_states": [],
+    "counties_050": 3144,
+    "agesex_total_2025": 341784857,
+    "subcounty_sumlev": {
+      "040": 51,
+      "162": 19483,
+      "050": 3144,
+      "157": 23726,
+      "170": 8,
+      "172": 115,
+      "061": 21014,
+      "071": 13812
+    },
+    "subcounty_state_mismatches": [],
+    "cbsa_totals_lsad": {
+      "Metropolitan Statistical Area": 387,
+      "County or equivalent": 1844,
+      "Metropolitan Division": 37,
+      "Micropolitan Statistical Area": 538
+    },
+    "csa_totals_lsad": {
+      "Combined Statistical Area": 181,
+      "Metropolitan Statistical Area": 275,
+      "County or equivalent": 1270,
+      "Micropolitan Statistical Area": 297,
+      "Metropolitan Division": 35
+    }
+  },
+  "table_counts": {
+    "cbsa_totals": 2806,
+    "county_totals": 3195,
+    "csa_totals": 2058,
+    "national_agesex": 306,
+    "sources": 15,
+    "state_popchg": 66,
+    "state_totals": 66,
+    "subcounty_totals": 81353
+  },
+  "output": "data/census-pep.duckdb",
+  "status": "ok"
+}
+BUILD OK -> data/census-pep.duckdb

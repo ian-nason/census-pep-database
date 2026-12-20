@@ -1,0 +1,39 @@
+repo: Nason/census-pep-database
+file: census-pep.duckdb
+pretty_name: Census Population Estimates (PEP) Vintage 2025
+license: other
+license_name: us-government-public-domain
+license_link: https://www.usa.gov/government-works
+tags: [census, population, demographics, popest, counties, states, metro-areas, public-data, duckdb]
+size_category: 10K<n<100K
+alias: db
+intro: |
+  The seven core export CSVs of the U.S. Census Bureau Population Estimates Program
+  (PEP), Vintage 2025, as one typed DuckDB database: nation/region/division/state
+  totals and components of change (66 rows), state change and ranks (66), county
+  totals and components (3,195 rows; 3,144 counties), national resident population
+  by single year of age and sex (306), metropolitan/micropolitan CBSA (2,806) and
+  combined statistical area (2,058) totals, and subcounty place/MCD totals (81,353).
+  FIPS codes keep leading zeros; popestimateYYYY is the July 1 estimate of each year
+  within the vintage; every table carries vintage = 2025. A sources table records
+  all 15 pinned files (7 exports + 7 file-layout PDFs + release notes) with URL,
+  SHA-256, bytes and retrieval date.
+quick_start_sql: |
+  SELECT name, popestimate2025 - popestimate2024 AS chg_2025
+  FROM db.state_totals WHERE sumlev = '040'
+  ORDER BY chg_2025 DESC LIMIT 10;
+footer: |
+  A fresh implementation: a prior private package of "seven exports plus companion
+  controls" for this program is unrecoverable, so the export list here is a new,
+  documented selection; no byte identity with the lost package is claimed. The build
+  hard-fails unless all 15 pinned source hashes match (GATE A) and cross-file
+  identities reconcile (GATE B): states+DC sum to the US July 1, 2025 total
+  (341,784,857), county rows sum to state rows, the age-sex all-ages row equals the
+  US total. 2020 component columns cover April-June 2020 only; CBSA/CSA/subcounty
+  tables mix aggregation levels (distinguish by lsad / sumlev). Estimates are not
+  census counts and will be superseded by Vintage 2026.
+  Census data: U.S. government work (public domain); cite the U.S. Census Bureau
+  Population Estimates Program, Vintage 2025
+  (https://www.census.gov/about/policies/citation.html).
+  Program page: https://www.census.gov/programs-surveys/popest.html
+  Build pipeline and documentation: https://github.com/ian-nason/census-pep-database
