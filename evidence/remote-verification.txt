@@ -1,0 +1,21 @@
+== anonymous 206 range check (no auth headers)
+HTTP/2 302 
+content-length: 1038
+location: https://us.aws.cdn.hf.co/xet-bridge-us/6b28430e8bb41edf8cd27bde/7bd24bb3abf8f5df2b44c37245e1730dc57664b8117b22376bae5054e266172c?user_id=public&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27census-pep.duckdb%3B+filename%3D%22census-pep.duckdb%22%3B&xip=U_jA_hyWlDo&Expires=1797804328&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNmIyODQzMGU4YmI0MWVkZjhjZDI3YmRlLzdiZDI0YmIzYWJmOGY1ZGYyYjQ0YzM3MjQ1ZTE3MzBkYzU3NjY0YjgxMTdiMjIzNzZiYWU1MDU0ZTI2NjE3MmNcXD91c2VyX2lkPXB1YmxpYyZYLVhldC1DYXMtVWlkPXB1YmxpYyZyZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3Y2Vuc3VzLXBlcC5kdWNrZGIlM0IrZmlsZW5hbWUlM0QlMjJjZW5zdXMtcGVwLmR1Y2tkYiUyMiUzQiZ4aXA9VV9qQV9oeVdsRG8iLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkVwb2NoVGltZSI6MTc5NzgwNDMyOH19fV19&Signature=MEYCIQDnnLWLEFnLZB8xoMInvdrg8DyicajnO3jHgEfA95-BnQIhAOqxGVxAU823GV-DruqvRhdxZ-fZQk72a0DbVCR3jkc5&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256
+x-repo-commit: fb06cefaa584c3653c32a6eb15bbad9427eba19f
+== anonymous 206 after redirect
+HTTP/2 302 
+HTTP/2 206 
+content-range: bytes 0-99/9187328
+== direct ATTACH query at pinned revision
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+_duckdb.Error: An error occurred while trying to automatically install the required extension 'httpfs':
+Can't find the home directory at '/nonexistent'
+Specify a home directory using the SET home_directory='/path/to/dir' option.
+== direct ATTACH query at pinned revision (retry)
+100% ▕██████████████████████████████████████▏ (00:00:02.33 elapsed)     
+[('California', 39355309), ('Texas', 31709821), ('Florida', 23462518)]
+tables: ['_columns', '_metadata', 'cbsa_totals', 'county_totals', 'csa_totals', 'national_agesex', 'sources', 'state_popchg', 'state_totals', 'subcounty_totals']
+county rows: 3195
+sources rows: 15

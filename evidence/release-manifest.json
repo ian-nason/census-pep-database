@@ -1,0 +1,212 @@
+{
+  "attach_file": "census-pep.duckdb",
+  "build": {
+    "built_at": "2026-12-20T21:05:18Z",
+    "command": "/home/inason/datapond-maintenance/datapond-build/src/datapond_build/publish.py --db data/census-pep.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary DICTIONARY.md --dataset-id census-pep --source-manifest evidence/source-manifest.json --data-date-range Vintage 2025 (estimates 2020-04-01..2025-07-01) --manifest-out evidence/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "48f9f924043216fa25373829307455ad77f82718"
+  },
+  "coverage": {
+    "data_date_range": "Vintage 2025 (estimates 2020-04-01..2025-07-01)"
+  },
+  "dataset_id": "census-pep",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 9187328,
+      "name": "census-pep.duckdb",
+      "role": "database",
+      "sha256": "cac1dc0d20a539229fc93ae6bbfc6693785575649554836e875bb4ca9a2c9e13"
+    },
+    {
+      "bytes": 20544,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "45373c0fd47c6821ed4ba55be8f95a2e2c8d5cb8385211215c467313a30b35d6"
+    }
+  ],
+  "hf_repo": "Nason/census-pep-database",
+  "manifest_version": 1,
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.usa.gov/government-works",
+    "license_name": "us-government-public-domain"
+  },
+  "schema": {
+    "table_rows": {
+      "cbsa_totals": 2806,
+      "county_totals": 3195,
+      "csa_totals": 2058,
+      "national_agesex": 306,
+      "sources": 15,
+      "state_popchg": 66,
+      "state_totals": 66,
+      "subcounty_totals": 81353
+    },
+    "tables": 8,
+    "total_rows": 89865
+  },
+  "sources": {
+    "dataset_root": "https://www2.census.gov/programs-surveys/popest/",
+    "edition": "Census Population Estimates Program, Vintage 2025 (state/national posted Dec 2025-Jan 2026; county Mar 2026; national ASRH Apr 2026; subcounty May 2026)",
+    "files": [
+      {
+        "bytes": 53555,
+        "last_modified": "Tue, 27 Jan 2026 13:45:29 GMT",
+        "name": "NST-EST2025-ALLDATA.csv",
+        "retrieved_utc": "2026-12-20T20:55:18Z",
+        "role": "export",
+        "sha256": "92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9",
+        "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv"
+      },
+      {
+        "bytes": 16696,
+        "last_modified": "Tue, 27 Jan 2026 13:45:29 GMT",
+        "name": "NST-EST2025-POPCHG2020-2025.csv",
+        "retrieved_utc": "2026-12-20T20:55:18Z",
+        "role": "export",
+        "sha256": "c36012c501fbd22ed45db5216eecf9d86bccc58235582840366d8f2fd667260e",
+        "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-POPCHG2020-2025.csv"
+      },
+      {
+        "bytes": 2071735,
+        "last_modified": "Thu, 26 Mar 2026 12:15:28 GMT",
+        "name": "co-est2025-alldata.csv",
+        "retrieved_utc": "2026-12-20T20:55:18Z",
+        "role": "export",
+        "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+        "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
+      },
+      {
+        "bytes": 18282,
+        "last_modified": "Thu, 09 Apr 2026 13:46:11 GMT",
+        "name": "nc-est2025-agesex-res.csv",
+        "retrieved_utc": "2026-12-20T20:55:19Z",
+        "role": "export",
+        "sha256": "6436d4f6972d415caf14cb20776807bc031fc9f1bfc9d6ff26055d592a2b0230",
+        "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/national/asrh/nc-est2025-agesex-res.csv"
+      },
+      {
+        "bytes": 827252,
+        "last_modified": "Thu, 26 Mar 2026 12:30:28 GMT",
+        "name": "cbsa-est2025-alldata.csv",
+        "retrieved_utc": "2026-12-20T20:55:19Z",
+        "role": "export",
+        "sha256": "bf6fad83753456413d047d1acebeb434bd067eba9d6d0be62b3f737ad1301852",
+        "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv"
+      },
+      {
+        "bytes": 632859,
+        "last_modified": "Thu, 26 Mar 2026 12:30:28 GMT",
+        "name": "csa-est2025-alldata.csv",
+        "retrieved_utc": "2026-12-20T20:55:20Z",
+        "role": "export",
+        "sha256": "91fd3621ba852de9970739451e4b539b47e72da5afe31458778c41ac0450210f",
+        "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/csa-est2025-alldata.csv"
+      },
+      {
+        "bytes": 7464556,
+        "last_modified": "Thu, 14 May 2026 12:45:32 GMT",
+        "name": "sub-est2025.csv",
+        "retrieved_utc": "2026-12-20T20:55:20Z",
+        "role": "export",
+        "sha256": "e3508f5201465913476d4ddf91740f191f7977c9f2614a2a7e30b5fd22027934",
+        "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv"
+      },
+      {
+        "bytes": 104772,
+        "last_modified": "Tue, 27 Jan 2026 13:45:30 GMT",
+        "name": "NST-EST2025-ALLDATA.pdf",
+        "retrieved_utc": "2026-12-20T20:55:21Z",
+        "role": "control",
+        "sha256": "20b35f224039faf1f0a09a281b53ece071a31d3a963943046917d6ee5a81c7f2",
+        "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/NST-EST2025-ALLDATA.pdf"
+      },
+      {
+        "bytes": 95538,
+        "last_modified": "Tue, 27 Jan 2026 13:45:30 GMT",
+        "name": "NST-EST2025-POPCHG2020-2025.pdf",
+        "retrieved_utc": "2026-12-20T20:55:21Z",
+        "role": "control",
+        "sha256": "493dda79fad64cb91cfb5a6454116386e4ea54b84e9ff816bfb0c3c26e63587c",
+        "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/NST-EST2025-POPCHG2020-2025.pdf"
+      },
+      {
+        "bytes": 77003,
+        "last_modified": "Thu, 26 Mar 2026 12:30:32 GMT",
+        "name": "CO-EST2025-ALLDATA.pdf",
+        "retrieved_utc": "2026-12-20T20:55:21Z",
+        "role": "control",
+        "sha256": "e4505092c49ce54a3b73867f446b341655c8cc137e3d61ed7cce6b4423e6fb90",
+        "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CO-EST2025-ALLDATA.pdf"
+      },
+      {
+        "bytes": 134688,
+        "last_modified": "Thu, 09 Apr 2026 14:01:13 GMT",
+        "name": "NC-EST2025-AGESEX-RES.pdf",
+        "retrieved_utc": "2026-12-20T20:55:23Z",
+        "role": "control",
+        "sha256": "98a8e75c364ef4289a3a549efcb43de42eeb0e188e71753518bf37e9d5ed5cde",
+        "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/NC-EST2025-AGESEX-RES.pdf"
+      },
+      {
+        "bytes": 132098,
+        "last_modified": "Thu, 26 Mar 2026 12:30:32 GMT",
+        "name": "CBSA-EST2025-ALLDATA.pdf",
+        "retrieved_utc": "2026-12-20T20:55:23Z",
+        "role": "control",
+        "sha256": "002c5fe389c18a52b5534cc79e4c74a9231c51bf86e79e30437ecb8fa3f30408",
+        "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CBSA-EST2025-ALLDATA.pdf"
+      },
+      {
+        "bytes": 132136,
+        "last_modified": "Thu, 26 Mar 2026 12:30:32 GMT",
+        "name": "CSA-EST2025-ALLDATA.pdf",
+        "retrieved_utc": "2026-12-20T20:55:24Z",
+        "role": "control",
+        "sha256": "514b3b2c1800446c09be4cbc65c333dc5bb82243977d3c7d5610e7a74a598e9f",
+        "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CSA-EST2025-ALLDATA.pdf"
+      },
+      {
+        "bytes": 65947,
+        "last_modified": "Thu, 14 May 2026 12:45:33 GMT",
+        "name": "SUB-EST2025.pdf",
+        "retrieved_utc": "2026-12-20T20:55:24Z",
+        "role": "control",
+        "sha256": "f1d57a5742df4b8c48acba69458c46ff72340c6504f8ba519ec3d0f50cdebbf9",
+        "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/SUB-EST2025.pdf"
+      },
+      {
+        "bytes": 301730,
+        "last_modified": "Thu, 14 May 2026 12:45:33 GMT",
+        "name": "2025-est-relnotes.pdf",
+        "retrieved_utc": "2026-12-20T20:55:24Z",
+        "role": "control",
+        "sha256": "506d7422552b1a622fa1b3d1e7e4d2a426469c54c9185852cbd1e3e81b7e5893",
+        "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2025/2025-est-relnotes.pdf"
+      }
+    ],
+    "implementation_note": "Fresh implementation: the prior private package ('seven actual exports plus hashes/bytes, including companion controls') is unrecoverable; this export list is a new, documented selection. No byte identity with the lost package is claimed.",
+    "license": "US government work (public domain); cite the US Census Bureau (https://www.census.gov/about/policies/citation.html)",
+    "retrieved": "2026-12-20",
+    "scope_note": "Seven core exports parsed (NST ALLDATA + POPCHG, county ALLDATA, national AGESEX-RES, CBSA/CSA ALLDATA, SUB-EST2025) plus eight companion controls (file-layout PDFs, Vintage 2025 release notes) hashed and recorded but not parsed.",
+    "source_page": "https://www.census.gov/programs-surveys/popest.html"
+  },
+  "verified": {
+    "data_revision": "9fc45a0e0584685d3d7c72722634b3cd1953e755",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "census-pep.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "fb06cefaa584c3653c32a6eb15bbad9427eba19f",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/census-pep-database/resolve/fb06cefaa584c3653c32a6eb15bbad9427eba19f/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/census-pep-database/resolve/fb06cefaa584c3653c32a6eb15bbad9427eba19f/README.md",
+      "census-pep.duckdb": "https://huggingface.co/datasets/Nason/census-pep-database/resolve/fb06cefaa584c3653c32a6eb15bbad9427eba19f/census-pep.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/census-pep-database/resolve/fb06cefaa584c3653c32a6eb15bbad9427eba19f/release-manifest.json"
+    },
+    "verified_at": "2026-12-20T21:05:21Z"
+  }
+}
