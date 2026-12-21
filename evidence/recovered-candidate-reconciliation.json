@@ -1,0 +1,40 @@
+{
+  "recovered_candidate": {
+    "source": "recovered Page handoff 'pep' (page_389feda89ebc8191ada8e2076f42528e, exported 2026-12-20)",
+    "payload": "build.mjs, 37,365 bytes, sha256 d5bd74790962e7b417fa8be085c1f30346c08ddd7f8f6be34a0c307cd6ecccbc (decoded from the handoff's gzip-base64 envelope; gzip sha256 verified)",
+    "edition": "census-pep-v2025-county-2026-03-26 -- BUILD CANDIDATE, NOT RELEASED",
+    "scope": "a county-focused normalized model built from exactly TWO pinned sources: co-est2025-alldata.csv and NST-EST2025-ALLDATA.csv; tables geography (3,195), population (22,365), component (19,170), companion_control (6,072), plus edition/source_receipt/dictionary and three views",
+    "note": "The candidate was never published; its database bytes are not in hand. Its builder, pins, semantics and 27 expected checks are."
+  },
+  "published_artifact": {
+    "hf_revision": "fb06cefaa584c3653c32a6eb15bbad9427eba19f",
+    "database_sha256": "cac1dc0d20a539229fc93ae6bbfc6693785575649554836e875bb4ca9a2c9e13",
+    "scope": "seven Vintage 2025 exports (broader than the candidate), raw export layout typed, 15 pinned files"
+  },
+  "source_identity": {
+    "co-est2025-alldata.csv": "identical pin in both: sha256 4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5, 2,071,735 bytes",
+    "NST-EST2025-ALLDATA.csv": "identical pin in both: sha256 92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9, 53,555 bytes",
+    "conclusion": "the published artifact is built from byte-identical copies of both sources the candidate used (same vintage, same edition)"
+  },
+  "controls_replayed_2026_12_21": {
+    "method": "every candidate check translatable to the published export-layout schema was run against the published census-pep.duckdb (local copy hash-verified against the release manifest)",
+    "results": {
+      "geography_count_3195": "PASS (51 state + 3,144 county rows)",
+      "capitol_planning_region_base_977686": "PASS",
+      "capitol_july_2020_964034": "PASS",
+      "capitol_july_2025_994115": "PASS",
+      "connecticut_state_july_2025_3688496": "PASS",
+      "us_july_2025_341784857": "PASS (sum of SUMLEV 040 and state_totals SUMLEV 010 row)",
+      "ct_nine_planning_regions_110_190": "PASS",
+      "capitol_components_2025_4921_9196_8966_230_4741_-105_4636_55": "PASS",
+      "dona_ana_utf8": "PASS",
+      "negative_domesticmig_county_cells_7651": "PASS (summed over 2020-2025 wide columns)",
+      "negative_residual_county_cells_8729": "PASS",
+      "no_puerto_rico_counties": "PASS",
+      "companion_inventory_010x1_020x4_030x9_040x52": "PASS (state_totals, 66 rows)"
+    },
+    "not_translatable": "the candidate's long-format population/component row counts (22,365 / 19,170) and its own normalized-table checks describe its schema, not this one; its county/state aggregation identities are enforced here by GATE B",
+    "geography_denominator_semantics": "both use Vintage 2025 geography (candidate geography_reference_date 2025-01-01), April 1 2020 estimates base vs July 1 reference dates distinguished, resident population denominators, CT planning regions, no PR county rows; no divergence found"
+  },
+  "verdict": "NO DATA DEFECT. The published artifact is same-vintage, same-source-bytes, and agrees with every replayable recovered control. Documentation-only correction: the card no longer claims the prior package is 'unrecoverable' or that it was a released seven-export package; the recovered candidate was an unreleased two-source county candidate whose scope the published seven-export artifact fully covers."
+}

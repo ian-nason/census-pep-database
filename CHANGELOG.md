@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-21 — documentation-only reconciliation (no data change)
+
+- The prior private candidate's builder was recovered (an unreleased,
+  two-source county candidate, edition census-pep-v2025-county-2026-03-26;
+  the 2026-12-20 entry's "unrecoverable" no longer holds for its scope).
+  Both of its pinned sources are byte-identical to this build's pins, and
+  every replayable recovered control matches this published database exactly
+  (see `evidence/recovered-candidate-reconciliation.json`).
+- Card wording corrected accordingly; the database at revision
+  `fb06cefaa584c3653c32a6eb15bbad9427eba19f` is unchanged.
+
 ## 2026-12-20 — initial release (Vintage 2025)
 
 - Fresh implementation (the prior private package is unrecoverable; export list
