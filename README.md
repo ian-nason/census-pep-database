@@ -20,15 +20,9 @@ companion controls** (the seven matching file-layout PDFs and the Vintage 2025
 release notes) — with URL, SHA-256, byte size, server Last-Modified and retrieval
 date. The controls are hashed and recorded, not parsed into rows.
 
-## A fresh implementation
-
-A prior private workstream packaged "seven actual exports plus hashes/bytes,
-including companion controls" for this program; that package and its file list are
-unrecoverable. This repository is a **new, from-source implementation**: the seven
-exports here were selected anew as the most defensible core of Vintage 2025
-(nation/region/division/state totals and components, state change and ranks, county
-totals and components, national age-sex, CBSA, CSA, and subcounty totals). No
-byte-level identity with the lost package is claimed, and none should be assumed.
+The seven exports cover the core of Vintage 2025: nation/region/division/state
+totals and components, state change and ranks, county totals and components,
+national age-sex, CBSA, CSA, and subcounty totals.
 
 ## Semantics
 
