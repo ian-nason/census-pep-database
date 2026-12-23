@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-23 — Vintage 2026 state/national addition
+
+- Added `state_totals_v2026` (NST-EST2026-ALLDATA.csv, 66 rows) and
+  `state_popchg_v2026` (NST-EST2026-POPCHG2020-2026.csv, 66 rows), the two
+  Vintage 2026 state-totals exports posted December 17, 2026 and retrieved
+  December 23, 2026; both carry `vintage = 2026`.
+- All seven Vintage 2025 tables are logically identical to the previous release
+  (verified row-for-row against revision `fb06cefa` before publication); the
+  Vintage 2025 `sources` rows are unchanged and five Vintage 2026 rows were
+  added (2 exports + 2 file layouts + release notes), all pinned by SHA-256.
+- GATE A extended to all 20 pinned files; a new Vintage 2026 GATE B mirrors the
+  state checks (SUMLEV structure, states+DC sum to the US July 1, 2026 total
+  342,294,771, POPCHG/ALLDATA cell agreement, 'X' ranks only for nation and PR)
+  and records the cross-vintage revision summary (456 overlapping estimate cells
+  revised; max absolute revision 181,993).
+- Vintage 2026 county, metro (CBSA/CSA), subcounty and national age-sex files
+  are **not yet released** (each directory individually checked on 2026-12-23;
+  all 404). Those geographies remain Vintage 2025 only; documented in the
+  dictionary rather than claimed.
+
 ## 2026-12-21 — documentation-only reconciliation (no data change)
 
 - The prior private candidate's builder was recovered (an unreleased,

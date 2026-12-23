@@ -1,6 +1,6 @@
 repo: Nason/census-pep-database
 file: census-pep.duckdb
-pretty_name: Census Population Estimates (PEP) Vintage 2025
+pretty_name: Census Population Estimates (PEP) Vintage 2025 + Vintage 2026 state addition
 license: other
 license_name: us-government-public-domain
 license_link: https://www.usa.gov/government-works
@@ -18,6 +18,15 @@ intro: |
   within the vintage; every table carries vintage = 2025. A sources table records
   all 15 pinned files (7 exports + 7 file-layout PDFs + release notes) with URL,
   SHA-256, bytes and retrieval date.
+
+  Vintage 2026 addition (December 23, 2026): the two Vintage 2026 state-totals
+  exports posted December 17, 2026 are included as state_totals_v2026 and
+  state_popchg_v2026 (66 rows each, vintage = 2026), covering the nation, regions,
+  divisions, states, DC and Puerto Rico through July 1, 2026. As of that date the
+  Census Bureau has released Vintage 2026 for the nation/state level only; the
+  county, metro, subcounty and national age-sex Vintage 2026 files are not yet
+  published, so those geographies exist here only at Vintage 2025. The Vintage 2025
+  tables are unchanged. The sources table now pins all 20 files.
 quick_start_sql: |
   SELECT name, popestimate2025 - popestimate2024 AS chg_2025
   FROM db.state_totals WHERE sumlev = '040'
@@ -26,7 +35,10 @@ footer: |
   The build hard-fails unless all 15 pinned source hashes match (GATE A) and cross-file
   identities reconcile (GATE B): states+DC sum to the US July 1, 2025 total
   (341,784,857), county rows sum to state rows, the age-sex all-ages row equals the
-  US total. 2020 component columns cover April-June 2020 only; CBSA/CSA/subcounty
+  US total; the Vintage 2026 addition passes the same state-level gates (states+DC
+  sum to the US July 1, 2026 total, 342,294,771). Vintage 2026 re-estimates
+  2020-2025, so overlapping years differ between vintages by design (456 revised
+  cells; max absolute revision 181,993). 2020 component columns cover April-June 2020 only; CBSA/CSA/subcounty
   tables mix aggregation levels (distinguish by lsad / sumlev). Estimates are not
   census counts and will be superseded by Vintage 2026.
   Census data: U.S. government work (public domain); cite the U.S. Census Bureau

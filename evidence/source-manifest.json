@@ -1,8 +1,8 @@
 {
-  "edition": "Census Population Estimates Program, Vintage 2025 (state/national posted Dec 2025-Jan 2026; county Mar 2026; national ASRH Apr 2026; subcounty May 2026)",
+  "edition": "Census Population Estimates Program, Vintage 2025 (state/national posted Dec 2025-Jan 2026; county Mar 2026; national ASRH Apr 2026; subcounty May 2026) + Vintage 2026 state/national addition (posted Dec 17, 2026; retrieved 2026-12-23; county/metro/subcounty/national age-sex Vintage 2026 not yet released, directories 404)",
   "source_page": "https://www.census.gov/programs-surveys/popest.html",
   "dataset_root": "https://www2.census.gov/programs-surveys/popest/",
-  "retrieved": "2026-12-20",
+  "retrieved": "2026-12-20 (Vintage 2025) / 2026-12-23 (Vintage 2026 addition)",
   "files": [
     {
       "name": "NST-EST2025-ALLDATA.csv",
@@ -138,6 +138,56 @@
       "last_modified": "Thu, 14 May 2026 12:45:33 GMT",
       "retrieved_utc": "2026-12-20T20:55:24Z",
       "role": "control"
+    },
+    {
+      "name": "NST-EST2026-ALLDATA.csv",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv",
+      "sha256": "cacbfeec147ad84e830597f231ded7dfce786e671deb5fa7372be3463ab08aec",
+      "bytes": 62800,
+      "last_modified": "Thu, 17 Dec 2026 13:31:30 GMT",
+      "retrieved_utc": "2026-12-23T19:47:35Z",
+      "role": "export",
+      "vintage": 2026
+    },
+    {
+      "name": "NST-EST2026-POPCHG2020-2026.csv",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-POPCHG2020-2026.csv",
+      "sha256": "1bafe24800f0f4db1df865745f1c9ee991687560303cef89900e79a957a413c3",
+      "bytes": 19113,
+      "last_modified": "Thu, 17 Dec 2026 13:31:30 GMT",
+      "retrieved_utc": "2026-12-23T19:47:35Z",
+      "role": "export",
+      "vintage": 2026
+    },
+    {
+      "name": "NST-EST2026-ALLDATA.pdf",
+      "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2026/NST-EST2026-ALLDATA.pdf",
+      "sha256": "ee0f1371cb4a543193e764612c888e6d116341b942373a5f3af7c2f3a4e2fbca",
+      "bytes": 300225,
+      "last_modified": "Thu, 17 Dec 2026 13:31:31 GMT",
+      "retrieved_utc": "2026-12-23T19:47:35Z",
+      "role": "control",
+      "vintage": 2026
+    },
+    {
+      "name": "NST-EST2026-POPCHG2020-2026.pdf",
+      "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2026/NST-EST2026-POPCHG2020-2026.pdf",
+      "sha256": "dfcd46b473d48b0b93f875107c80ec6bee71a06773283c3b886e1d1c83efd79c",
+      "bytes": 295689,
+      "last_modified": "Thu, 17 Dec 2026 13:46:30 GMT",
+      "retrieved_utc": "2026-12-23T19:47:35Z",
+      "role": "control",
+      "vintage": 2026
+    },
+    {
+      "name": "2026-est-relnotes.pdf",
+      "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2026/2026-est-relnotes.pdf",
+      "sha256": "d97876a8c1a6b1fcf143de5a541a3ba3e18e6d62de5d0f03c2ffe6e1f9aac842",
+      "bytes": 315812,
+      "last_modified": "Thu, 17 Dec 2026 13:46:30 GMT",
+      "retrieved_utc": "2026-12-23T19:47:36Z",
+      "role": "control",
+      "vintage": 2026
     }
   ],
   "scope_note": "Seven core exports parsed (NST ALLDATA + POPCHG, county ALLDATA, national AGESEX-RES, CBSA/CSA ALLDATA, SUB-EST2025) plus eight companion controls (file-layout PDFs, Vintage 2025 release notes) hashed and recorded but not parsed.",

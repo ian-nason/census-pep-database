@@ -124,6 +124,44 @@ SOURCES = [
 
 RETRIEVED = "2026-12-20"
 
+# Vintage 2026 ADDITION (retrieved 2026-12-23). As of that date the Census Bureau
+# has released Vintage 2026 for the NATION/STATE level only: the two state-totals
+# exports below (posted Dec 17, 2026). The county, metro (CBSA/CSA), subcounty and
+# national age-sex Vintage 2026 directories were checked individually on 2026-12-23
+# and all returned 404 (not yet released). The Vintage 2025 tables above are kept
+# unchanged and remain selectable (vintage = 2025).
+VINTAGE_2026 = 2026
+RETRIEVED_2026 = "2026-12-23"
+SOURCES_2026 = [
+    ("NST-EST2026-ALLDATA.csv", "export", "state_totals_v2026",
+     "datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv",
+     "cacbfeec147ad84e830597f231ded7dfce786e671deb5fa7372be3463ab08aec", 62800,
+     "Thu, 17 Dec 2026 13:31:30 GMT"),
+    ("NST-EST2026-POPCHG2020-2026.csv", "export", "state_popchg_v2026",
+     "datasets/2020-2026/state/totals/NST-EST2026-POPCHG2020-2026.csv",
+     "1bafe24800f0f4db1df865745f1c9ee991687560303cef89900e79a957a413c3", 19113,
+     "Thu, 17 Dec 2026 13:31:30 GMT"),
+    ("NST-EST2026-ALLDATA.pdf", "control", None,
+     "technical-documentation/file-layouts/2020-2026/NST-EST2026-ALLDATA.pdf",
+     "ee0f1371cb4a543193e764612c888e6d116341b942373a5f3af7c2f3a4e2fbca", 300225,
+     "Thu, 17 Dec 2026 13:31:31 GMT"),
+    ("NST-EST2026-POPCHG2020-2026.pdf", "control", None,
+     "technical-documentation/file-layouts/2020-2026/NST-EST2026-POPCHG2020-2026.pdf",
+     "dfcd46b473d48b0b93f875107c80ec6bee71a06773283c3b886e1d1c83efd79c", 295689,
+     "Thu, 17 Dec 2026 13:46:30 GMT"),
+    ("2026-est-relnotes.pdf", "control", None,
+     "technical-documentation/methodology/2020-2026/2026-est-relnotes.pdf",
+     "d97876a8c1a6b1fcf143de5a541a3ba3e18e6d62de5d0f03c2ffe6e1f9aac842", 315812,
+     "Thu, 17 Dec 2026 13:46:30 GMT"),
+]
+
+# (vintage, retrieved, source-tuple) for every pinned file of both vintages.
+def all_sources():
+    for s in SOURCES:
+        yield VINTAGE, RETRIEVED, s
+    for s in SOURCES_2026:
+        yield VINTAGE_2026, RETRIEVED_2026, s
+
 
 class BuildError(RuntimeError):
     pass
@@ -142,7 +180,7 @@ def sha256_file(path: Path) -> tuple[str, int]:
 def validate_sources(data_dir: Path) -> dict:
     """GATE A: every pinned source file present with the pinned sha256 + bytes."""
     report, failures = {}, []
-    for name, role, table, rel, sha, size, _lm in SOURCES:
+    for _v, _r, (name, role, table, rel, sha, size, _lm) in all_sources():
         p = data_dir / name
         if not p.exists():
             failures.append(f"missing source file: {name}")
@@ -397,6 +435,90 @@ def reconcile(tables: dict, report: dict) -> None:
     report["reconciliation"] = checks
 
 
+def reconcile_v2026(tables: dict, report: dict) -> None:
+    """GATE B for the Vintage 2026 state-level addition, mirroring the Vintage 2025
+    state checks, plus a recorded (not failing) cross-vintage revision summary:
+    Vintage 2026 re-estimates 2020-2025, so overlapping years may legitimately
+    differ from the Vintage 2025 tables."""
+    from collections import Counter
+    checks: dict = {}
+
+    st = tables["state_totals_v2026"]["rows"]
+    h = tables["state_totals_v2026"]["header"]
+    sumlev = [r[h.index("SUMLEV")] for r in st]
+    checks["state_totals_sumlev"] = dict(Counter(sumlev))
+    if Counter(sumlev) != Counter({"010": 1, "020": 4, "030": 9, "040": 52}):
+        raise BuildError(f"state_totals_v2026 SUMLEV counts unexpected: {Counter(sumlev)}")
+    i_pop26, i_state = h.index("POPESTIMATE2026"), h.index("STATE")
+    us = [r for r in st if r[h.index("SUMLEV")] == "010"][0]
+    us_pop26 = us[i_pop26]
+    states = [r for r in st if r[h.index("SUMLEV")] == "040"]
+    sum_states = sum(r[i_pop26] for r in states if r[i_state] != "72")
+    checks["us_popestimate2026"] = us_pop26
+    checks["sum_states_dc_popestimate2026"] = sum_states
+    if sum_states != us_pop26:
+        raise BuildError(f"v2026 states+DC sum {sum_states} != US total {us_pop26}")
+    if not any(r[i_state] == "72" for r in states):
+        raise BuildError("Puerto Rico (STATE=72) missing from state_totals_v2026")
+
+    # popchg agrees with alldata on every shared estimate column
+    pc = tables["state_popchg_v2026"]
+    hp = pc["header"]
+    shared = [c for c in hp if c in h and c.startswith(("ESTIMATESBASE", "POPESTIMATE", "NPOPCHG_"))]
+
+    def geo_key(row, header):
+        return tuple(row[header.index(c)] for c in ("SUMLEV", "REGION", "DIVISION", "STATE"))
+
+    st_geo = {geo_key(r, h): r for r in st}
+    if len(st_geo) != len(st):
+        raise BuildError("state_totals_v2026 geography key is not unique")
+    mismatches = 0
+    for r in pc["rows"]:
+        srow = st_geo.get(geo_key(r, hp))
+        if srow is None:
+            raise BuildError("state_popchg_v2026 geography missing from state_totals_v2026")
+        for c in shared:
+            if r[hp.index(c)] != srow[h.index(c)]:
+                mismatches += 1
+    checks["popchg_shared_columns"] = len(shared)
+    checks["popchg_vs_totals_shared_cell_mismatches"] = mismatches
+    if mismatches:
+        raise BuildError(f"v2026: {mismatches} shared cells differ between POPCHG and ALLDATA")
+
+    rank_cols = [c for c in hp if c.startswith("NRANK_")]
+    x_rows = []
+    for r in pc["rows"]:
+        nx = sum(1 for c in rank_cols if r[hp.index(c)] is None)
+        if nx:
+            if nx != len(rank_cols):
+                raise BuildError(f"v2026 partially ranked row: {r[hp.index('NAME')]}")
+            x_rows.append((r[hp.index("SUMLEV")], r[hp.index("STATE")]))
+    checks["rank_x_rows"] = x_rows
+    if sorted(x_rows) != [("010", "00"), ("040", "72")]:
+        raise BuildError(f"v2026 unexpected 'X'-ranked rows: {x_rows}")
+
+    # Cross-vintage revision summary (recorded, never failing): compare the
+    # overlapping POPESTIMATE2020..2025 columns per geography with Vintage 2025.
+    h25 = tables["state_totals"]["header"]
+    st25 = {geo_key(r, h25): r for r in tables["state_totals"]["rows"]}
+    overlap_cols = [c for c in h if c in h25 and c.startswith(("ESTIMATESBASE", "POPESTIMATE"))]
+    revised_cells = 0
+    max_abs = 0
+    for k, r in st_geo.items():
+        r25 = st25.get(k)
+        if r25 is None:
+            raise BuildError(f"v2026 geography {k} missing from Vintage 2025 state_totals")
+        for c in overlap_cols:
+            d = r[h.index(c)] - r25[h25.index(c)]
+            if d:
+                revised_cells += 1
+                max_abs = max(max_abs, abs(d))
+    checks["cross_vintage_overlap_columns"] = len(overlap_cols)
+    checks["cross_vintage_revised_cells"] = revised_cells
+    checks["cross_vintage_max_abs_revision"] = max_abs
+    report["reconciliation_v2026"] = checks
+
+
 # ---------------------------------------------------------------------------
 
 TABLE_DESCRIPTIONS = {
@@ -407,7 +529,9 @@ TABLE_DESCRIPTIONS = {
     "cbsa_totals": "CBSA-EST2025-ALLDATA: metropolitan and micropolitan statistical areas, metropolitan divisions and their component counties (see LSAD); overlapping aggregates, not a partition of the US",
     "csa_totals": "CSA-EST2025-ALLDATA: combined statistical areas and their component CBSAs/divisions/counties (see LSAD)",
     "subcounty_totals": "SUB-EST2025: incorporated places, minor civil divisions, consolidated cities, county parts and state rows (see SUMLEV); total population only, no components at this level",
-    "sources": "Provenance: the seven parsed Vintage 2025 exports plus eight companion control files (file-layout PDFs, release notes) with URL, SHA-256, bytes, Last-Modified and retrieval date",
+    "state_totals_v2026": "NST-EST2026-ALLDATA (Vintage 2026 addition, posted 2026-12-17, retrieved 2026-12-23): annual resident population estimates (July 1, 2020-2026), April 1 2020 estimates base, components of change, group quarters and rates for the nation, 4 regions, 9 divisions, 50 states, DC and Puerto Rico. Vintage 2026 re-estimates the whole 2020-2026 series; overlapping years may differ from the Vintage 2025 tables, which are preserved unchanged. As of 2026-12-23 the Census Bureau has released Vintage 2026 for the nation/state level ONLY: the county, metro (CBSA/CSA), subcounty and national age-sex Vintage 2026 files are not yet published (each directory checked individually; all 404), so those geographies exist here only at Vintage 2025",
+    "state_popchg_v2026": "NST-EST2026-POPCHG2020-2026 (Vintage 2026 addition): numeric and percent population change per year 2020-2026 plus national ranks (NRANK_* NULL where the source prints 'X': nation, Puerto Rico); agrees cell-for-cell with state_totals_v2026 on shared columns",
+    "sources": "Provenance: the seven parsed Vintage 2025 exports plus eight Vintage 2025 companion controls (file-layout PDFs, release notes), and the Vintage 2026 addition (two parsed state exports, two file layouts, release notes), each with URL, SHA-256, bytes, Last-Modified, retrieval date and vintage",
 }
 
 
@@ -439,7 +563,7 @@ def build_db(tables: dict, out: Path, report: dict) -> dict:
             params: list = []
             for r in batch:
                 params.extend(r)
-                params.append(VINTAGE)
+                params.append(t.get("vintage", VINTAGE))
             con.execute(f"INSERT INTO {tname} VALUES " + ",".join([tup] * len(batch)), params)
 
     con.execute("""
@@ -454,9 +578,9 @@ def build_db(tables: dict, out: Path, report: dict) -> dict:
             retrieved DATE NOT NULL,
             vintage INTEGER NOT NULL
         )""")
-    for name, role, table, rel, sha, size, lm in SOURCES:
+    for vint, retr, (name, role, table, rel, sha, size, lm) in all_sources():
         con.execute("INSERT INTO sources VALUES (?,?,?,?,?,?,?,?,?)",
-                    [name, role, table, DATASET_ROOT + rel, sha, size, lm, RETRIEVED, VINTAGE])
+                    [name, role, table, DATASET_ROOT + rel, sha, size, lm, retr, vint])
 
     join_hints = {
         "state": "state_totals.state",
@@ -480,7 +604,7 @@ def build_db(tables: dict, out: Path, report: dict) -> dict:
 def download_all(data_dir: Path) -> None:
     import requests
     data_dir.mkdir(parents=True, exist_ok=True)
-    for name, role, table, rel, sha, size, _lm in SOURCES:
+    for _v, _r, (name, role, table, rel, sha, size, _lm) in all_sources():
         url = DATASET_ROOT + rel
         print(f"downloading {url}")
         r = requests.get(url, timeout=300)
@@ -503,12 +627,14 @@ def main(argv=None) -> int:
             download_all(a.data_dir)
         report["sources"] = validate_sources(a.data_dir)
         tables: dict = {}
-        for name, role, table, rel, sha, size, _lm in SOURCES:
+        for vint, _r, (name, role, table, rel, sha, size, _lm) in all_sources():
             if role != "export":
                 continue
             header, types, rows = parse_table(table, a.data_dir / name, report)
-            tables[table] = {"header": header, "types": types, "rows": rows}
+            tables[table] = {"header": header, "types": types, "rows": rows,
+                             "vintage": vint}
         reconcile(tables, report)
+        reconcile_v2026(tables, report)
         report["table_counts"] = build_db(tables, a.out, report)
         report["output"] = str(a.out)
         report["status"] = "ok"

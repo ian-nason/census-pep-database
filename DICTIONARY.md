@@ -271,15 +271,15 @@ Rows: 306
 
 ## sources
 
-Provenance: the seven parsed Vintage 2025 exports plus eight companion control files (file-layout PDFs, release notes) with URL, SHA-256, bytes, Last-Modified and retrieval date
+Provenance: the seven parsed Vintage 2025 exports plus eight Vintage 2025 companion controls (file-layout PDFs, release notes), and the Vintage 2026 addition (two parsed state exports, two file layouts, release notes), each with URL, SHA-256, bytes, Last-Modified, retrieval date and vintage
 
-Rows: 15
+Rows: 20
 
 | Column | Type | Nulls | Example | Join |
 |--------|------|-------|---------|------|
 | file_name | VARCHAR | 0.0% | 2025-est-relnotes.pdf |  |
 | role | VARCHAR | 0.0% | control |  |
-| db_table | VARCHAR | 53.3% | cbsa_totals |  |
+| db_table | VARCHAR | 55.0% | cbsa_totals |  |
 | url | VARCHAR | 0.0% | https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/tot... |  |
 | sha256 | VARCHAR | 0.0% | 002c5fe389c18a52b5534cc79e4c74a9231c51bf86e79e30437ecb8fa3f30408 |  |
 | bytes | BIGINT | 0.0% | 104772 |  |
@@ -339,6 +339,65 @@ Rows: 66
 | nrank_ppchg2024 | INTEGER | 3.0% | 1 |  |
 | nrank_ppchg2025 | INTEGER | 3.0% | 1 |  |
 | vintage | INTEGER | 0.0% | 2025 |  |
+
+## state_popchg_v2026
+
+NST-EST2026-POPCHG2020-2026 (Vintage 2026 addition): numeric and percent population change per year 2020-2026 plus national ranks (NRANK_* NULL where the source prints 'X': nation, Puerto Rico); agrees cell-for-cell with state_totals_v2026 on shared columns
+
+Rows: 66
+
+| Column | Type | Nulls | Example | Join |
+|--------|------|-------|---------|------|
+| sumlev | VARCHAR | 0.0% | 010 | state_totals.sumlev |
+| region | VARCHAR | 0.0% | 0 |  |
+| division | VARCHAR | 0.0% | 0 |  |
+| state | VARCHAR | 0.0% | 00 | state_totals.state |
+| name | VARCHAR | 0.0% | Alabama |  |
+| estimatesbase2020 | BIGINT | 0.0% | 10079360 |  |
+| popestimate2020 | BIGINT | 0.0% | 10072594 |  |
+| popestimate2021 | BIGINT | 0.0% | 10042777 |  |
+| popestimate2022 | BIGINT | 0.0% | 10042753 |  |
+| popestimate2023 | BIGINT | 0.0% | 10058834 |  |
+| popestimate2024 | BIGINT | 0.0% | 10091167 |  |
+| popestimate2025 | BIGINT | 0.0% | 10118356 |  |
+| popestimate2026 | BIGINT | 0.0% | 10126665 |  |
+| npopchg_2020 | BIGINT | 0.0% | -106556 |  |
+| npopchg_2021 | BIGINT | 0.0% | -10476 |  |
+| npopchg_2022 | BIGINT | 0.0% | -1011 |  |
+| npopchg_2023 | BIGINT | 0.0% | -16354 |  |
+| npopchg_2024 | BIGINT | 0.0% | -1319 |  |
+| npopchg_2025 | BIGINT | 0.0% | -1249 |  |
+| npopchg_2026 | BIGINT | 0.0% | -110205 |  |
+| ppopchg_2020 | DOUBLE | 0.0% | -0.001510989 |  |
+| ppopchg_2021 | DOUBLE | 0.0% | -0.026813833 |  |
+| ppopchg_2022 | DOUBLE | 0.0% | -0.000238978 |  |
+| ppopchg_2023 | DOUBLE | 0.0% | -0.009111786 |  |
+| ppopchg_2024 | DOUBLE | 0.0% | -0.040224981 |  |
+| ppopchg_2025 | DOUBLE | 0.0% | -0.01086125 |  |
+| ppopchg_2026 | DOUBLE | 0.0% | -0.023489777 |  |
+| nrank_estbase2020 | INTEGER | 3.0% | 1 |  |
+| nrank_popest2020 | INTEGER | 3.0% | 1 |  |
+| nrank_popest2021 | INTEGER | 3.0% | 1 |  |
+| nrank_popest2022 | INTEGER | 3.0% | 1 |  |
+| nrank_popest2023 | INTEGER | 3.0% | 1 |  |
+| nrank_popest2024 | INTEGER | 3.0% | 1 |  |
+| nrank_popest2025 | INTEGER | 3.0% | 1 |  |
+| nrank_popest2026 | INTEGER | 3.0% | 1 |  |
+| nrank_npchg2020 | INTEGER | 3.0% | 1 |  |
+| nrank_npchg2021 | INTEGER | 3.0% | 1 |  |
+| nrank_npchg2022 | INTEGER | 3.0% | 1 |  |
+| nrank_npchg2023 | INTEGER | 3.0% | 1 |  |
+| nrank_npchg2024 | INTEGER | 3.0% | 1 |  |
+| nrank_npchg2025 | INTEGER | 3.0% | 1 |  |
+| nrank_npchg2026 | INTEGER | 3.0% | 1 |  |
+| nrank_ppchg2020 | INTEGER | 3.0% | 1 |  |
+| nrank_ppchg2021 | INTEGER | 3.0% | 1 |  |
+| nrank_ppchg2022 | INTEGER | 3.0% | 1 |  |
+| nrank_ppchg2023 | INTEGER | 3.0% | 1 |  |
+| nrank_ppchg2024 | INTEGER | 3.0% | 1 |  |
+| nrank_ppchg2025 | INTEGER | 3.0% | 1 |  |
+| nrank_ppchg2026 | INTEGER | 3.0% | 1 |  |
+| vintage | INTEGER | 0.0% | 2026 |  |
 
 ## state_totals
 
@@ -446,6 +505,129 @@ Rows: 66
 | rnetmig2024 | DOUBLE | 0.0% | -1.322693249 |  |
 | rnetmig2025 | DOUBLE | 0.0% | -0.054741636 |  |
 | vintage | INTEGER | 0.0% | 2025 |  |
+
+## state_totals_v2026
+
+NST-EST2026-ALLDATA (Vintage 2026 addition, posted 2026-12-17, retrieved 2026-12-23): annual resident population estimates (July 1, 2020-2026), April 1 2020 estimates base, components of change, group quarters and rates for the nation, 4 regions, 9 divisions, 50 states, DC and Puerto Rico. Vintage 2026 re-estimates the whole 2020-2026 series; overlapping years may differ from the Vintage 2025 tables, which are preserved unchanged. As of 2026-12-23 the Census Bureau has released Vintage 2026 for the nation/state level ONLY: the county, metro (CBSA/CSA), subcounty and national age-sex Vintage 2026 files are not yet published (each directory checked individually; all 404), so those geographies exist here only at Vintage 2025
+
+Rows: 66
+
+| Column | Type | Nulls | Example | Join |
+|--------|------|-------|---------|------|
+| sumlev | VARCHAR | 0.0% | 010 | state_totals.sumlev |
+| region | VARCHAR | 0.0% | 0 |  |
+| division | VARCHAR | 0.0% | 0 |  |
+| state | VARCHAR | 0.0% | 00 | state_totals.state |
+| name | VARCHAR | 0.0% | Alabama |  |
+| estimatesbase2020 | BIGINT | 0.0% | 10079360 |  |
+| popestimate2020 | BIGINT | 0.0% | 10072594 |  |
+| popestimate2021 | BIGINT | 0.0% | 10042777 |  |
+| popestimate2022 | BIGINT | 0.0% | 10042753 |  |
+| popestimate2023 | BIGINT | 0.0% | 10058834 |  |
+| popestimate2024 | BIGINT | 0.0% | 10091167 |  |
+| popestimate2025 | BIGINT | 0.0% | 10118356 |  |
+| popestimate2026 | BIGINT | 0.0% | 10126665 |  |
+| npopchg_2020 | BIGINT | 0.0% | -106556 |  |
+| npopchg_2021 | BIGINT | 0.0% | -10476 |  |
+| npopchg_2022 | BIGINT | 0.0% | -1011 |  |
+| npopchg_2023 | BIGINT | 0.0% | -16354 |  |
+| npopchg_2024 | BIGINT | 0.0% | -1319 |  |
+| npopchg_2025 | BIGINT | 0.0% | -1249 |  |
+| npopchg_2026 | BIGINT | 0.0% | -110205 |  |
+| births2020 | BIGINT | 0.0% | 10255 |  |
+| births2021 | BIGINT | 0.0% | 10027 |  |
+| births2022 | BIGINT | 0.0% | 102602 |  |
+| births2023 | BIGINT | 0.0% | 10047 |  |
+| births2024 | BIGINT | 0.0% | 101190 |  |
+| births2025 | BIGINT | 0.0% | 10042 |  |
+| births2026 | BIGINT | 0.0% | 10133 |  |
+| deaths2020 | BIGINT | 0.0% | 103031 |  |
+| deaths2021 | BIGINT | 0.0% | 109406 |  |
+| deaths2022 | BIGINT | 0.0% | 110521 |  |
+| deaths2023 | BIGINT | 0.0% | 10542 |  |
+| deaths2024 | BIGINT | 0.0% | 10325 |  |
+| deaths2025 | BIGINT | 0.0% | 10330 |  |
+| deaths2026 | BIGINT | 0.0% | 10020 |  |
+| naturalchg2020 | BIGINT | 0.0% | -10800 |  |
+| naturalchg2021 | BIGINT | 0.0% | -10426 |  |
+| naturalchg2022 | BIGINT | 0.0% | -12804 |  |
+| naturalchg2023 | BIGINT | 0.0% | -1084 |  |
+| naturalchg2024 | BIGINT | 0.0% | -1247 |  |
+| naturalchg2025 | BIGINT | 0.0% | -10702 |  |
+| naturalchg2026 | BIGINT | 0.0% | -1116 |  |
+| internationalmig2020 | BIGINT | 0.0% | -1528 |  |
+| internationalmig2021 | BIGINT | 0.0% | -4317 |  |
+| internationalmig2022 | BIGINT | 0.0% | -28141 |  |
+| internationalmig2023 | BIGINT | 0.0% | -54 |  |
+| internationalmig2024 | BIGINT | 0.0% | 103923 |  |
+| internationalmig2025 | BIGINT | 0.0% | -3882 |  |
+| internationalmig2026 | BIGINT | 0.0% | -1008 |  |
+| domesticmig2020 | BIGINT | 0.0% | -11083 |  |
+| domesticmig2021 | BIGINT | 0.0% | -123470 |  |
+| domesticmig2022 | BIGINT | 0.0% | -10391 |  |
+| domesticmig2023 | BIGINT | 0.0% | -1100 |  |
+| domesticmig2024 | BIGINT | 0.0% | -11475 |  |
+| domesticmig2025 | BIGINT | 0.0% | -11735 |  |
+| domesticmig2026 | BIGINT | 0.0% | -110288 |  |
+| netmig2020 | BIGINT | 0.0% | -10302 |  |
+| netmig2021 | BIGINT | 0.0% | -111960 |  |
+| netmig2022 | BIGINT | 0.0% | -11122 |  |
+| netmig2023 | BIGINT | 0.0% | -3348 |  |
+| netmig2024 | BIGINT | 0.0% | -1837 |  |
+| netmig2025 | BIGINT | 0.0% | -114965 |  |
+| netmig2026 | BIGINT | 0.0% | -115994 |  |
+| residual2020 | BIGINT | 0.0% | -10068 |  |
+| residual2021 | BIGINT | 0.0% | -113 |  |
+| residual2022 | BIGINT | 0.0% | -1040 |  |
+| residual2023 | BIGINT | 0.0% | -1082 |  |
+| residual2024 | BIGINT | 0.0% | -1018 |  |
+| residual2025 | BIGINT | 0.0% | -1116 |  |
+| residual2026 | BIGINT | 0.0% | -1 |  |
+| gqestimatesbase2020 | BIGINT | 0.0% | 109786 |  |
+| gqestimates2020 | BIGINT | 0.0% | 1136941 |  |
+| gqestimates2021 | BIGINT | 0.0% | 101741 |  |
+| gqestimates2022 | BIGINT | 0.0% | 100517 |  |
+| gqestimates2023 | BIGINT | 0.0% | 100335 |  |
+| gqestimates2024 | BIGINT | 0.0% | 100589 |  |
+| gqestimates2025 | BIGINT | 0.0% | 101158 |  |
+| gqestimates2026 | BIGINT | 0.0% | 101596 |  |
+| rbirth2021 | DOUBLE | 0.0% | 10.009385024 |  |
+| rbirth2022 | DOUBLE | 0.0% | 10.039582394 |  |
+| rbirth2023 | DOUBLE | 0.0% | 10.043684611 |  |
+| rbirth2024 | DOUBLE | 0.0% | 10.00387964 |  |
+| rbirth2025 | DOUBLE | 0.0% | 10.068360231 |  |
+| rbirth2026 | DOUBLE | 0.0% | 10.001953912 |  |
+| rdeath2021 | DOUBLE | 0.0% | 10.053929122 |  |
+| rdeath2022 | DOUBLE | 0.0% | 10.053277069 |  |
+| rdeath2023 | DOUBLE | 0.0% | 10.099843457 |  |
+| rdeath2024 | DOUBLE | 0.0% | 10.015679322 |  |
+| rdeath2025 | DOUBLE | 0.0% | 10.001946211 |  |
+| rdeath2026 | DOUBLE | 0.0% | 10.020738124 |  |
+| rnaturalchg2021 | DOUBLE | 0.0% | -0.02543169 |  |
+| rnaturalchg2022 | DOUBLE | 0.0% | -0.052668111 |  |
+| rnaturalchg2023 | DOUBLE | 0.0% | -0.052817942 |  |
+| rnaturalchg2024 | DOUBLE | 0.0% | -0.046014378 |  |
+| rnaturalchg2025 | DOUBLE | 0.0% | -0.035468556 |  |
+| rnaturalchg2026 | DOUBLE | 0.0% | -0.161907962 |  |
+| rinternationalmig2021 | DOUBLE | 0.0% | -1.319311611 |  |
+| rinternationalmig2022 | DOUBLE | 0.0% | -8.681636662 |  |
+| rinternationalmig2023 | DOUBLE | 0.0% | -0.016812107 |  |
+| rinternationalmig2024 | DOUBLE | 0.0% | 0.5495990528 |  |
+| rinternationalmig2025 | DOUBLE | 0.0% | -1.215752736 |  |
+| rinternationalmig2026 | DOUBLE | 0.0% | -0.0825347 |  |
+| rdomesticmig2021 | DOUBLE | 0.0% | -0.100903227 |  |
+| rdomesticmig2022 | DOUBLE | 0.0% | -0.476590103 |  |
+| rdomesticmig2023 | DOUBLE | 0.0% | -0.343955961 |  |
+| rdomesticmig2024 | DOUBLE | 0.0% | -0.061167511 |  |
+| rdomesticmig2025 | DOUBLE | 0.0% | -0.164231298 |  |
+| rdomesticmig2026 | DOUBLE | 0.0% | -0.012336915 |  |
+| rnetmig2021 | DOUBLE | 0.0% | -0.100440335 |  |
+| rnetmig2022 | DOUBLE | 0.0% | -0.166742708 |  |
+| rnetmig2023 | DOUBLE | 0.0% | -0.016812107 |  |
+| rnetmig2024 | DOUBLE | 0.0% | -1.669289022 |  |
+| rnetmig2025 | DOUBLE | 0.0% | -0.170337704 |  |
+| rnetmig2026 | DOUBLE | 0.0% | -0.071592505 |  |
+| vintage | INTEGER | 0.0% | 2026 |  |
 
 ## subcounty_totals
 

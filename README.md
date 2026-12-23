@@ -1,8 +1,9 @@
-# Census PEP Vintage 2025 Database
+# Census PEP Database (Vintage 2025 + Vintage 2026 state addition)
 
 The seven core export CSVs of the U.S. Census Bureau **Population Estimates Program
-(PEP), Vintage 2025**, retrieved from `www2.census.gov` on December 20, 2026 and
-normalized into a single typed DuckDB database:
+(PEP), Vintage 2025**, retrieved from `www2.census.gov` on December 20, 2026, plus
+the **Vintage 2026 state/national addition** (two exports posted December 17, 2026,
+retrieved December 23, 2026), normalized into a single typed DuckDB database:
 
 | Database table | Official export | Rows |
 |---|---|---:|
@@ -13,12 +14,24 @@ normalized into a single typed DuckDB database:
 | `cbsa_totals` | cbsa-est2025-alldata.csv | 2,806 |
 | `csa_totals` | csa-est2025-alldata.csv | 2,058 |
 | `subcounty_totals` | sub-est2025.csv | 81,353 |
-| `sources` | provenance of all 15 pinned files | 15 |
+| `state_totals_v2026` | NST-EST2026-ALLDATA.csv (Vintage 2026 addition) | 66 |
+| `state_popchg_v2026` | NST-EST2026-POPCHG2020-2026.csv (Vintage 2026 addition) | 66 |
+| `sources` | provenance of all 20 pinned files | 20 |
 
-The `sources` table records every pinned file — the seven exports above **plus eight
-companion controls** (the seven matching file-layout PDFs and the Vintage 2025
-release notes) — with URL, SHA-256, byte size, server Last-Modified and retrieval
-date. The controls are hashed and recorded, not parsed into rows.
+The `sources` table records every pinned file — the nine exports above **plus eleven
+companion controls** (the matching file-layout PDFs and each vintage's release
+notes) — with URL, SHA-256, byte size, server Last-Modified, retrieval date and
+vintage. The controls are hashed and recorded, not parsed into rows.
+
+**Vintage 2026 coverage (as of December 23, 2026):** the Census Bureau has released
+Vintage 2026 at the **nation/state level only**. The county, metro (CBSA/CSA),
+subcounty and national age-sex Vintage 2026 directories were each checked
+individually and all returned 404 (not yet published). Those geographies therefore
+exist here only at Vintage 2025. Vintage 2026 re-estimates the whole 2020-2026
+series, so overlapping years in `state_totals_v2026` may legitimately differ from
+`state_totals` (456 of the overlapping estimate cells are revised; the largest
+absolute revision is 181,993). The Vintage 2025 tables are preserved unchanged and
+remain selectable via their table names (every table carries a `vintage` column).
 
 The seven exports cover the core of Vintage 2025: nation/region/division/state
 totals and components, state change and ranks, county totals and components,
